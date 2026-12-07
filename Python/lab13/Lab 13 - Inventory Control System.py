@@ -13,9 +13,13 @@ while True:
         inventory.append(p.title())
         print(f"Added {p.title()} to inventory.")
     elif choice == "2":
-        p=input("Enter item name to remove: ")
-        inventory.remove(p.title())
-        print(f"Removed {p.title()} from inventory.")
+         p = input("Enter item name to remove: ")
+
+        if p.title() in inventory:
+            inventory.remove(p.title())
+            print(f"Removed {p.title()} from inventory.")
+        else:
+            print(f"{p.title()} not found in inventory.")
     elif choice == "3":
         for i in range(len(inventory)):
             print(f"{i+1}. {inventory[i]}")
